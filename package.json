@@ -1,0 +1,35 @@
+{
+  "name": "retell-vapi-frontend-example",
+  "version": "1.0.0",
+  "description": "Next.js frontend for Retell AI callback and Vapi widget integration",
+  "scripts": {
+    "dev": "next dev -p 3005",
+    "build": "next build",
+    "start": "next start -p 3005",
+    "lint": "next lint"
+  },
+  "keywords": [
+    "retell",
+    "vapi",
+    "voice-assistant",
+    "ai",
+    "callback",
+    "nextjs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "next": "^14.0.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

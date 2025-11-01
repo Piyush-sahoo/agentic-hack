@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Hotel - AI Voice Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🏨</span>
+                <h1>Sample Hotel</h1>
+            </div>
+            <a href="#" class="back-link">← Back to Home</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Voice Assistant Section -->
+            <section class="voice-assistant-section">
+                <h2 class="section-title">Voice Assistant</h2>
+                <p class="section-description">Click the microphone button below to start talking with our AI assistant</p>
+
+                <!-- Tips Box -->
+                <div class="tips-box">
+                    <h3>Tips for Best Experience:</h3>
+                    <ul>
+                        <li>Click the microphone button to start talking</li>
+                        <li>Speak clearly and naturally</li>
+                        <li>You can speak in English or Hindi</li>
+                        <li>Wait for the agent to finish before speaking</li>
+                        <li>If you need more help, request a callback below</li>
+                    </ul>
+                </div>
+
+                <!-- Request Callback Button -->
+                <div class="callback-section">
+                    <button id="openCallbackModal" class="callback-link">Request a callback instead</button>
+                </div>
+            </section>
+
+            <!-- Vapi Widget will be loaded here -->
+            <div class="widget-container">
+                <button id="vapiTalkButton" class="vapi-talk-button">
+                    <span class="button-icon">🎙️</span>
+                    <span class="button-text">TALK WITH Bloom</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Callback Modal -->
+    <div id="callbackModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+
+            <h2 class="modal-title">Need More Help?</h2>
+            <p class="modal-subtitle">Request a callback and we'll call you shortly</p>
+
+            <form id="callbackForm">
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phoneNumber"
+                        name="phoneNumber"
+                        placeholder="+91 98765 43210"
+                        required
+                    />
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+
+                <button type="submit" class="submit-button" id="submitCallback">
+                    <span class="button-icon">📞</span>
+                    <span class="button-text">Request Callback</span>
+                </button>
+
+                <p class="callback-time">We'll call you within 2 minutes</p>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3>Callback Requested!</h3>
+                <p>We'll call you shortly at <span id="confirmedNumber"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vapi Widget Integration -->
+    <vapi-widget
+        public-key="f3e7f027-60ad-4b91-b7e1-b585282907b4"
+        assistant-id="7c2af9b0-ae22-43e8-9a31-a8c3a7a39a7a"
+        mode="voice"
+        theme="dark"
+        base-bg-color="#000000"
+        accent-color="#14B8A6"
+        cta-button-color="#000000"
+        cta-button-text-color="#ffffff"
+        border-radius="large"
+        size="full"
+        position="bottom-right"
+        title="Book with AI"
+        start-button-text="Start"
+        end-button-text="End Call"
+        chat-first-message="Hey, How can I help you today?"
+        chat-placeholder="Type your message..."
+        voice-show-transcript="true"
+        consent-required="true"
+        consent-title="Terms and conditions"
+        consent-content="By clicking "Agree," and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as otherwise described in our Terms of Service."
+        consent-storage-key="vapi_widget_consent"
+    ></vapi-widget>
+
+    <!-- Vapi Widget Script -->
+    <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
